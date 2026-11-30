@@ -1,2 +1,4 @@
 MONGODB_HOST: mongodb.satyadaws.online
 REDIS_HOST: redis.satyadaws.online
+CATALOGUE_HOST: catalogue.satyadaws.online
+CART_HOST: cart.satyadaws.online
