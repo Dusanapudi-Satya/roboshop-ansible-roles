@@ -1,1 +1,2 @@
 MONGODB_HOST: mongodb.satyadaws.online
+REDIS_HOST: redis.satyadaws.online
