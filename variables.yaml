@@ -2,3 +2,10 @@ MONGODB_HOST: mongodb.satyadaws.online
 REDIS_HOST: redis.satyadaws.online
 CATALOGUE_HOST: catalogue.satyadaws.online
 CART_HOST: cart.satyadaws.online
+USER_HOST: user.satyadaws.online
+SHIPPING_HOST: shipping.satyadaws.online
+PAYMENT_HOST: payment.satyadaws.online
+RABBITMQ_HOST: rabbitmq.satyadaws.online
+WEB_HOST: web.satyadaws.online
+MYSQL_HOST: mysql.satyadaws.online
+DISPATCH_HOST: dispatch.satyadaws.online
