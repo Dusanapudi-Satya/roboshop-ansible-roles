@@ -11,7 +11,16 @@
       name: rabbitmq-server
       state: restarted
       enabled: yes
-  - name: create rabbitmq user
-    ansible.builtin.command: rabbitmqctl add_user roboshop roboshop123
-  - name: set permissions
-    ansible.builtin.shell: rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
+  - name: create rabbitmq user and set permissions
+    community.rabbitmq.rabbitmq_user:
+    user: roboshop
+    password: "{{ RABBITMQ_PASSWORD | default('roboshop123') }}"
+    vhost: /
+    configure_priv: .*
+    read_priv: .*
+    write_priv: .*
+    state: present
+  # - name: create rabbitmq user
+  #   ansible.builtin.command: rabbitmqctl add_user roboshop roboshop123
+  # - name: set permissions
+  #   ansible.builtin.shell: rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
