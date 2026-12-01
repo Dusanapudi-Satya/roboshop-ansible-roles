@@ -20,7 +20,7 @@
     - name: download web application
       ansible.builtin.get_url:
         url: https://roboshop-builds.s3.amazonaws.com/frontend.zip
-        dest: /tmp/web.zip
+        dest: /tmp/frontend.zip
 
     - name: extract web application
       ansible.builtin.unarchive:
