@@ -1,0 +1,14 @@
+    - name: Install golang
+      ansible.builtin.package:
+        name: golang 
+        state: present
+    - name: build go application
+      ansible.builtin.dnf: "{{item}}"
+      loop:
+      - go mod init dispatch
+      - go get
+      - go build
+      args:
+        chdir: /app
+
+    
