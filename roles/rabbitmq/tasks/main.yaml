@@ -1,0 +1,17 @@
+  - name: Copy RabbitMQ YUM repository
+    ansible.builtin.template:
+      src: rabbitmq.repo.j2
+      dest: /etc/yum.repos.d/rabbitmq.repo
+  - name: install rabbitmq server
+    ansible.builtin.package:
+      name: rabbitmq-server
+      state: present
+  - name: enable and start rabbitmq server
+    ansible.builtin.service:
+      name: rabbitmq-server
+      state: restarted
+      enabled: yes
+  - name: create rabbitmq user
+    ansible.builtin.command: rabbitmqctl add_user roboshop roboshop123
+  - name: set permissions
+    ansible.builtin.shell: rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
