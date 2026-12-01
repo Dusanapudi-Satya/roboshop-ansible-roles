@@ -1,0 +1,6 @@
+- name: Install Python 3
+  ansible.builtin.command: dnf install python3 gcc python3-devel -y
+- name: install dependencies
+  ansible.builtin.command: pip3 install -r requirements.txt
+  args:
+    chdir: /app
