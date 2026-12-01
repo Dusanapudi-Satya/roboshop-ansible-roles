@@ -3,7 +3,7 @@
         name: golang 
         state: present
     - name: build go application
-      ansible.builtin.dnf: "{{item}}"
+      ansible.builtin.command: "{{item}}"
       loop:
       - go mod init dispatch
       - go get
