@@ -11,3 +11,34 @@
   ansible.builtin.file:
     path: /app
     state: absent
+- name: create app directory
+  tags: 
+  - deployment
+  ansible.builtin.file:
+    path: /app 
+    state: directory # directory otherwise it will create a file
+- name: "Download the {{component}} application"
+  tags: 
+  - deployment  
+  ansible.builtin.get_url:
+    url: https://roboshop-artifacts.s3.amazonaws.com/{{component}}-v3.zip
+    dest: /tmp/{{component}}.zip
+- name: unzip {{component}} app
+  tags: 
+  - deployment
+  ansible.builtin.unarchive:
+    src: /tmp/{{component}}.zip
+    dest: /app
+    remote_src: yes
+- name: install dependencies
+  tags: 
+  - deployment
+  ansible.builtin.command: npm install
+  args: 
+    chdir: /app
+- name: "restart {{component}}"
+  tags: 
+  - deployment
+  ansible.builtin.service:
+    name: "{{component}}"
+    state: restarted
