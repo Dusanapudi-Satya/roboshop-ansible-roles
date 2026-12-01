@@ -2,11 +2,14 @@
       ansible.builtin.command: dnf module disable nginx -y
     - name: enable nginx 
       ansible.builtin.command: dnf module enable nginx:1.24 -y
+    - name: app setup
+      ansible.builtin.import_role:
+        name: common
+        tasks_from: app-setup
     - name: install nginx
       ansible.builtin.dnf:
         name: nginx
         state: present
-    
     - name: copy roboshop configuration
       ansible.builtin.template:
         src: nginx.conf.j2
