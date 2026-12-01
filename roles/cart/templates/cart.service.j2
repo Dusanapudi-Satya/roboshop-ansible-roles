@@ -5,7 +5,7 @@ After=network.target
 [Service]
 User=roboshop
 WorkingDirectory=/app
-Environment=REDIS_URL=redis://{{REDIS_HOST}}:6379
+Environment=REDIS_HOST={{REDIS_HOST}}
 Environment=CATALOGUE_HOST={{CATALOGUE_HOST}}
 Environment=CATALOGUE_PORT=8080
 ExecStart=/bin/node /app/server.js
