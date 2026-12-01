@@ -2,14 +2,31 @@
       ansible.builtin.command: dnf module disable nginx -y
     - name: enable nginx 
       ansible.builtin.command: dnf module enable nginx:1.24 -y
-    - name: app setup
-      ansible.builtin.import_role:
-        name: common
-        tasks_from: app-setup
+    
     - name: install nginx
       ansible.builtin.dnf:
         name: nginx
         state: present
+    - name: remove default html content
+      ansible.builtin.file:
+        path: /usr/share/nginx/html
+        state: absent
+
+    - name: create html directory
+      ansible.builtin.file:
+        path: /usr/share/nginx/html
+        state: directory
+
+    - name: download web application
+      ansible.builtin.get_url:
+      url: https://roboshop-builds.s3.amazonaws.com/web.zip
+      dest: /tmp/web.zip
+
+    - name: extract web application
+      ansible.builtin.unarchive:
+        src: /tmp/web.zip
+        dest: /usr/share/nginx/html
+        remote_src: true
     - name: copy roboshop configuration
       ansible.builtin.template:
         src: nginx.conf.j2
