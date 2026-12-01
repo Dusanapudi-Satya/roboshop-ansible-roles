@@ -1,0 +1,34 @@
+    # importing common tasks 
+
+- name: app setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: app-setup
+- name: nodejs setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: nodejs
+- name: mongodb setup
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: mongodb-setup
+- name:  systemctl service
+  ansible.builtin.import_role:
+    name: common
+    tasks_from: systemd
+    - name: disable current version of nginx
+      ansible.builtin.command: dnf module disable nginx -y
+    - name: enable nginx 
+      ansible.builtin.command: dnf module enable nginx:1.24 -y
+    - name: install nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+    
+    - name: copy roboshop configuration
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+      notify:
+      - restart nginx
+    
